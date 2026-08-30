@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-scale: 1;
+    --touch-target-min: 44px;
+  }
+
+  /* Refined, Proportional Font Scalers (Balanced, not overly huge) */
+  html.font-standard {
+    font-size: 15px;
+  }
+  html.font-large {
+    font-size: 17px;
+  }
+  html.font-xlarge {
+    font-size: 19px;
+  }
+
+  /* Theme: Warm Linen (Default) */
+  body {
+    background-color: #FAF7F2;
+    color: #191512;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(254, 243, 199, 0.35) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(253, 240, 236, 0.35) 0px, transparent 50%),
+      radial-gradient(at 50% 100%, rgba(237, 247, 242, 0.25) 0px, transparent 50%);
+    background-attachment: fixed;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* High Contrast Mode */
+  html.high-contrast {
+    filter: contrast(130%);
+  }
+
+  html.high-contrast body {
+    background-color: #000000 !important;
+    background-image: none !important;
+    color: #FFFFFF !important;
+  }
+
+  html.high-contrast .bg-elder-card,
+  html.high-contrast .bg-white {
+    background-color: #121212 !important;
+    border: 2px solid #FFFF00 !important;
+    color: #FFFFFF !important;
+  }
+
+  html.high-contrast .text-elder-muted,
+  html.high-contrast .text-stone-500,
+  html.high-contrast .text-stone-600 {
+    color: #F1F5F9 !important;
+  }
+
+  html.high-contrast .bg-elder-cream,
+  html.high-contrast .bg-elder-sand {
+    background-color: #1E293B !important;
+    border-color: #FFFF00 !important;
+  }
+
+  html.high-contrast .text-elder-teal {
+    color: #38BDF8 !important;
+  }
+
+  html.high-contrast .bg-elder-teal {
+    background-color: #0369A1 !important;
+    color: #FFFFFF !important;
+    border: 2px solid #FFFFFF !important;
+  }
+
+  html.high-contrast .text-elder-coral,
+  html.high-contrast .text-elder-terracotta {
+    color: #FB923C !important;
+  }
+
+  html.high-contrast .bg-elder-coral,
+  html.high-contrast .bg-elder-terracotta {
+    background-color: #C2410C !important;
+    color: #FFFFFF !important;
+    border: 2px solid #FFFFFF !important;
+  }
+
+  /* Focus rings for keyboard/senior accessibility */
+  *:focus-visible {
+    outline: 2px solid #14453D !important;
+    outline-offset: 2px !important;
+  }
+}
+
+/* Animations */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes pulse-slow {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4);
+  }
+  50% {
+    transform: scale(1.02);
+    box-shadow: 0 0 0 10px rgba(220, 38, 38, 0);
+  }
+}
+
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(0.92);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+.animate-float {
+  animation: float-slow 4s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 2.2s infinite ease-in-out;
+}
+
+.animate-breathe {
+  animation: breathe 5s infinite ease-in-out;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF7F2;
+}
+::-webkit-scrollbar-thumb {
+  background: #D8CEC2;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #BAADA0;
+}
